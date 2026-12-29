@@ -16,5 +16,5 @@
  * ============================================================
  */
 window.FF_CONFIG = {
-  FORM_URL: "FORM_URL"
+  FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSeUedhPAqV4hHZAq1ysbE18QB307sot82fX8lCGNd_eqhvU3w/viewform"
 };
