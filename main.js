@@ -25,8 +25,18 @@
     });
   }
 
+  // Keep the smaller WebP poster, with a JPEG fallback for older browsers.
+  var visionVideo = document.getElementById("vision-video");
+  if (visionVideo) {
+    var posterCheck = new Image();
+    posterCheck.onerror = function () {
+      visionVideo.poster = "assets/video/poster.jpg";
+    };
+    posterCheck.src = visionVideo.poster;
+  }
+
   // Interest form: "Share your interest" opens FORM_URL from config.js in a new tab.
-  // If FORM_URL is not set, the button keeps its mailto fallback from the HTML.
+  // If FORM_URL is not set, the button keeps the form link from the HTML.
   var cfg = window.FF_CONFIG || {};
   var url = typeof cfg.FORM_URL === "string" ? cfg.FORM_URL.trim() : "";
   var ok = url !== "" && url.indexOf("FORM_URL") === -1 && /^https:\/\//i.test(url);

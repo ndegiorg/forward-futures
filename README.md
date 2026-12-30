@@ -14,6 +14,7 @@ Plain HTML, CSS and a little vanilla JavaScript. No build step, no frameworks.
 | `config.js` | **The only place to set the Google Form link (`FORM_URL`).** |
 | `favicon.svg` | Site icon. |
 | `assets/og-image.png` | 1200×630 social preview image. |
+| `assets/video/` | Self-hosted vision video (1080p and 720p MP4), poster images and English captions. |
 | `.replit` | Replit run command and static deployment settings. |
 
 ## Adding the Google Form
@@ -29,8 +30,8 @@ window.FF_CONFIG = {
 
 The "Share your interest" button in the Join section then opens that link in a new tab
 (`target="_blank" rel="noopener"`). While `FORM_URL` still contains the placeholder
-text `FORM_URL` (or is not an `https://` link), the button opens an email to
-ndegiorgio94@gmail.com instead, so it never looks broken. The hero button
+text `FORM_URL` (or is not an `https://` link), the button keeps the form link
+already set in index.html. The hero button
 "Join the founding conversation" scrolls to the Join section.
 
 ## Run locally

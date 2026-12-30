@@ -23,15 +23,15 @@
   <meta name="twitter:description" content="Accelerating a net-zero economy for all. Where people and industry thrive together.">
   <meta name="twitter:image" content="https://forward-futures.org/assets/og-image.png">
 
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="styles.css">
 
   <!-- Interest form link: edit config.js (the only place FORM_URL is set). -->
-  <script src="/config.js"></script>
-  <script src="/main.js" defer></script>
+  <script src="config.js"></script>
+  <script src="main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -75,6 +75,7 @@
           <div class="hero-actions">
             <a class="btn btn-gold" href="#join">Join the founding conversation</a>
             <a class="btn btn-ghost" href="#method">See the FORWARD Method</a>
+            <a class="hero-video-link" href="#vision"><span aria-hidden="true">▶</span> Watch the video</a>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -124,6 +125,39 @@
         </div>
       </div>
       <div class="hero-rule" aria-hidden="true"></div>
+    </section>
+
+    <!-- VISION VIDEO -->
+    <section class="section vision-section" id="vision" aria-labelledby="vision-title">
+      <div class="container split">
+        <div class="split-label">
+          <p class="kicker">Watch</p>
+        </div>
+        <div class="split-body vision-body">
+          <h2 id="vision-title" class="section-title">Our vision in 2 minutes</h2>
+          <p class="lead">See our strategic focus and how collaboration can build a net-zero economy, starting in Fresno.</p>
+          <div class="vision-player">
+            <video id="vision-video" controls preload="metadata" playsinline width="1280" height="720"
+                   poster="assets/video/poster.webp"
+                   aria-label="Forward Futures — Strategic Focus &amp; Collaboration">
+              <source src="assets/video/forward-futures-vision-720p.mp4" type="video/mp4" media="(max-width: 760px)">
+              <source src="assets/video/forward-futures-vision-1080p.mp4" type="video/mp4">
+              <track kind="captions" srclang="en" label="English" src="assets/video/captions.vtt">
+              <a href="assets/video/forward-futures-vision-720p.mp4">Watch the Forward Futures vision video</a>
+            </video>
+          </div>
+          <details class="vision-transcript">
+            <summary>Read the transcript</summary>
+            <div class="vision-transcript-body">
+              <p class="vision-transcript-title">Forward Futures — Strategic Focus &amp; Collaboration</p>
+              <p>What if economic growth could improve our quality of life without depleting the resources that make it possible? At Forward Futures, we call this a net-zero economy. An economy that creates prosperity without depleting the resources, infrastructure or communities upon which it depends.</p>
+              <p>To realize this vision, we focus on four interconnected priorities. Utility affordability. Making essential energy and water services more affordable for households and businesses. Community resilience. Strengthening infrastructure and protecting the continuity of essential services. Economic development. Creating opportunities for businesses, workers and communities to thrive. Sustainable prosperity. Using resources responsibly through efficiency, practicality and innovation.</p>
+              <p>But achieving these goals requires more than technology. It requires people working together. By connecting communities, industry, engineers, builders, academia and public leaders, we can better understand our shared challenges and develop practical solutions. Our guiding principle is simple: empower people and improve processes through technology, not at their expense.</p>
+              <p>Our journey begins in Fresno, California, where we see a unique opportunity to put this vision into practice and inspire other communities. Together, we can build a future where people, industry and our resources thrive in balance. This is Forward Futures. Accelerating a net-zero economy for all.</p>
+            </div>
+          </details>
+        </div>
+      </div>
     </section>
 
     <!-- MISSION -->
@@ -296,16 +330,15 @@
           <p class="eyebrow">Get involved</p>
           <h2 id="join-title" class="join-title">Join the founding conversation</h2>
           <p class="join-lead">Interested in helping shape Forward Futures? Tell us who you are and how you'd like to take part.</p>
-          <p class="join-email">Or email Nico DeGiorgio directly: <a href="mailto:ndegiorgio94@gmail.com">ndegiorgio94@gmail.com</a></p>
         </div>
 
         <div class="form-panel" id="interest-form">
           <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
           <h3>Share your interest</h3>
           <p>Tell us who you are, which focus areas matter to you and how you'd like to help shape Forward Futures.</p>
-          <!-- Link is set from FORM_URL in config.js. Until then it opens an email to Nico. -->
-          <a class="btn btn-gold btn-large" id="interest-btn" href="mailto:ndegiorgio94@gmail.com?subject=Forward%20Futures%20of%20Fresno%20%E2%80%94%20founding%20conversation">Share your interest</a>
-          <p class="form-note" id="interest-note">Opens an email to Nico DeGiorgio.</p>
+          <!-- Link points to the interest form; FORM_URL in config.js can override it. -->
+          <a class="btn btn-gold btn-large" id="interest-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeUedhPAqV4hHZAq1ysbE18QB307sot82fX8lCGNd_eqhvU3w/viewform" target="_blank" rel="noopener">Share your interest</a>
+          <p class="form-note" id="interest-note">Opens the interest form in a new tab.</p>
         </div>
       </div>
     </section>

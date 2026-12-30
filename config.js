@@ -11,8 +11,7 @@
  *  The "Share your interest" button in the Join section opens
  *  FORM_URL in a new tab. While FORM_URL still contains the
  *  placeholder text "FORM_URL" (or is not an https:// link),
- *  the button opens an email to ndegiorgio94@gmail.com instead,
- *  so it never looks broken.
+ *  the button keeps the form link already set in index.html.
  * ============================================================
  */
 window.FF_CONFIG = {
