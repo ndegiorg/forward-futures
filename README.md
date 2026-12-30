@@ -14,6 +14,7 @@ Plain HTML, CSS and a little vanilla JavaScript. No build step, no frameworks.
 | `config.js` | **The only place to set the Google Form link (`FORM_URL`).** |
 | `favicon.svg` | Site icon. |
 | `assets/og-image.png` | 1200×630 social preview image. |
+| `assets/video/` | Self-hosted vision video (1080p and 720p MP4), poster images and English captions. |
 | `.replit` | Replit run command and static deployment settings. |
 
 ## Adding the Google Form
