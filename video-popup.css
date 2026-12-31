@@ -175,7 +175,7 @@ body.ff-popup-open {
   pointer-events: none;
 }
 
-/* Phones in portrait: give the sound control its own prominent row. */
+/* Phones in portrait. */
 @media (max-width: 600px) {
   .ff-popup {
     --ff-top: max(12px, env(safe-area-inset-top, 0px));
@@ -183,16 +183,15 @@ body.ff-popup-open {
     --ff-bottom: max(12px, env(safe-area-inset-bottom, 0px));
     --ff-left: max(12px, env(safe-area-inset-left, 0px));
     --ff-header: 64px;
-    --ff-footer: 68px;
+    --ff-footer: 0px;
     --ff-chrome: calc(var(--ff-header) + var(--ff-footer));
   }
   .ff-popup-dialog {
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: var(--ff-header) auto var(--ff-footer);
+    grid-template-rows: var(--ff-header) auto;
     grid-template-areas:
       "title close"
-      "video video"
-      "sound sound";
+      "video video";
     border-radius: 12px;
   }
   .ff-popup-title {
