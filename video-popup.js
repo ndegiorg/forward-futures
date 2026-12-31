@@ -262,17 +262,10 @@
     captions.kind = "captions";
     captions.srclang = "en";
     captions.label = "English";
-    captions.default = true;
     captions.src = "assets/video/captions.vtt";
+    // The video already has captions burned into the picture, so this track
+    // stays off by default (visitors can still turn it on from the player).
     video.appendChild(captions);
-    showCaptions();
-    captions.addEventListener("load", showCaptions);
-
-    // Enable default captions once metadata is available without overriding a
-    // later choice by the visitor.
-    video.addEventListener("loadedmetadata", function () {
-      showCaptions();
-    }, { once: true });
 
     video.preload = reducedMotion ? "metadata" : "auto";
     video.src = smallScreen
