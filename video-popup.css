@@ -1,0 +1,279 @@
+/* First-visit vision video pop-up */
+html.ff-popup-open,
+body.ff-popup-open {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+.ff-popup {
+  --ff-top: max(24px, env(safe-area-inset-top, 0px));
+  --ff-right: max(24px, env(safe-area-inset-right, 0px));
+  --ff-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  --ff-left: max(24px, env(safe-area-inset-left, 0px));
+  --ff-chrome: 76px;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ff-top) var(--ff-right) var(--ff-bottom) var(--ff-left);
+  background: rgba(16, 64, 88, 0.84);
+  overscroll-behavior: contain;
+  animation: ff-popup-in 0.2s ease-out;
+}
+
+.ff-popup-dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-rows: var(--ff-chrome) auto;
+  grid-template-areas:
+    "title sound close"
+    "video video video";
+  align-items: center;
+  width: min(960px, 100%, calc((100vh - var(--ff-top) - var(--ff-bottom) - var(--ff-chrome)) * 16 / 9));
+  width: min(960px, 100%, calc((100dvh - var(--ff-top) - var(--ff-bottom) - var(--ff-chrome)) * 16 / 9));
+  max-width: 100%;
+  min-width: 0;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px #90D0F0, 0 24px 70px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  outline: none;
+}
+
+.ff-popup-title {
+  grid-area: title;
+  margin: 0;
+  padding: 0 12px 0 20px;
+  color: #104058;
+  font-family: "Montserrat", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ff-popup-stage {
+  grid-area: video;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #104058;
+  overflow: hidden;
+}
+
+.ff-popup-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ff-popup button {
+  font-family: "Montserrat", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.ff-popup button:focus-visible,
+.ff-popup-video:focus-visible {
+  outline: 3px solid #306840;
+  outline-offset: -3px;
+}
+
+.ff-popup-close {
+  grid-area: close;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 14px 0 12px;
+  padding: 0;
+  border: 1px solid #90D0F0;
+  border-radius: 50%;
+  background: #BCEBFC;
+  color: #104058;
+  font-size: 2rem;
+  line-height: 1;
+}
+.ff-popup-close span {
+  display: block;
+  transform: translateY(-2px);
+}
+.ff-popup-close:hover {
+  background: #306840;
+  border-color: #306840;
+  color: #fff;
+}
+
+.ff-popup-sound-area {
+  grid-area: sound;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ff-popup-sound {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 2px solid #E9CF2A;
+  border-radius: 999px;
+  background: #F8E038;
+  color: #104058;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(16, 64, 88, 0.16);
+}
+.ff-popup-sound:hover { background: #FFF7CB; }
+.ff-popup [hidden] { display: none !important; }
+
+.ff-popup-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.ff-popup-play {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #104058;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  pointer-events: auto;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+.ff-popup-play:focus-visible {
+  outline-color: #F8E038;
+}
+.ff-popup-play-icon { font-size: 0.85rem; }
+
+.ff-popup-sentinel {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Phones in portrait: give the sound control its own prominent row. */
+@media (max-width: 600px) {
+  .ff-popup {
+    --ff-top: max(12px, env(safe-area-inset-top, 0px));
+    --ff-right: max(12px, env(safe-area-inset-right, 0px));
+    --ff-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    --ff-left: max(12px, env(safe-area-inset-left, 0px));
+    --ff-header: 64px;
+    --ff-footer: 68px;
+    --ff-chrome: calc(var(--ff-header) + var(--ff-footer));
+  }
+  .ff-popup-dialog {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: var(--ff-header) auto var(--ff-footer);
+    grid-template-areas:
+      "title close"
+      "video video"
+      "sound sound";
+    border-radius: 12px;
+  }
+  .ff-popup-title {
+    padding: 0 8px 0 14px;
+    font-size: 1rem;
+  }
+  .ff-popup-close {
+    width: 44px;
+    height: 44px;
+    margin: 0 10px 0 4px;
+  }
+  .ff-popup-sound-area {
+    padding: 10px 12px;
+    background: #F7FCFE;
+    align-self: stretch;
+  }
+  .ff-popup-sound {
+    width: 100%;
+    min-height: 48px;
+  }
+  .ff-popup-dialog.ff-popup-sound-on {
+    grid-template-rows: var(--ff-header) auto 0;
+  }
+  .ff-popup-sound-on .ff-popup-sound-area { display: none; }
+}
+
+/* Short screens, including phones held sideways. */
+@media (max-height: 500px) and (min-width: 601px) {
+  .ff-popup {
+    --ff-top: max(8px, env(safe-area-inset-top, 0px));
+    --ff-right: max(12px, env(safe-area-inset-right, 0px));
+    --ff-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    --ff-left: max(12px, env(safe-area-inset-left, 0px));
+    --ff-side: 184px;
+  }
+  .ff-popup-dialog {
+    grid-template-columns: minmax(0, 1fr) var(--ff-side);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "video close"
+      "video title"
+      "video sound";
+    width: min(
+      960px,
+      100%,
+      calc((100vh - var(--ff-top) - var(--ff-bottom)) * 16 / 9 + var(--ff-side))
+    );
+    width: min(
+      960px,
+      100%,
+      calc((100dvh - var(--ff-top) - var(--ff-bottom)) * 16 / 9 + var(--ff-side))
+    );
+    background: #BCEBFC;
+  }
+  .ff-popup-stage { align-self: center; }
+  .ff-popup-title {
+    padding: 8px 16px;
+    font-size: 1.15rem;
+    text-align: center;
+  }
+  .ff-popup-close {
+    justify-self: end;
+    width: 44px;
+    height: 44px;
+    margin: 10px;
+    background: #fff;
+  }
+  .ff-popup-sound-area { padding: 12px; }
+  .ff-popup-sound {
+    width: 100%;
+    padding: 10px 8px;
+    font-size: 0.9rem;
+    gap: 5px;
+  }
+  .ff-popup-sound svg { width: 18px; flex: none; }
+}
+
+@keyframes ff-popup-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-popup { animation: none; }
+}
