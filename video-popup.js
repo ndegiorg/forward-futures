@@ -49,16 +49,10 @@
         '<h2 class="ff-popup-title">Our vision in 2 minutes</h2>' +
         '<button type="button" class="ff-popup-close" aria-label="Close video"><span aria-hidden="true">×</span></button>' +
         '<div class="ff-popup-stage">' +
-          '<video class="ff-popup-video" controls muted playsinline webkit-playsinline preload="none" width="1280" height="720" aria-label="Forward Futures — Strategic Focus &amp; Collaboration"></video>' +
+          '<video class="ff-popup-video" controls playsinline webkit-playsinline preload="none" width="1280" height="720" aria-label="Forward Futures — Strategic Focus &amp; Collaboration"></video>' +
           '<div class="ff-popup-fallback" hidden>' +
             '<button type="button" class="ff-popup-play"><span class="ff-popup-play-icon" aria-hidden="true">▶</span> Play video</button>' +
           '</div>' +
-        '</div>' +
-        '<div class="ff-popup-sound-area">' +
-          '<button type="button" class="ff-popup-sound">' +
-            '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6m0-6l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-            'Tap for sound' +
-          '</button>' +
         '</div>' +
       '</div>' +
       '<span class="ff-popup-sentinel" tabindex="0" aria-hidden="true"></span>';
@@ -66,7 +60,6 @@
     var dialog = overlay.querySelector(".ff-popup-dialog");
     var video = overlay.querySelector(".ff-popup-video");
     var closeButton = overlay.querySelector(".ff-popup-close");
-    var soundButton = overlay.querySelector(".ff-popup-sound");
     var playButton = overlay.querySelector(".ff-popup-play");
     var fallback = overlay.querySelector(".ff-popup-fallback");
     var sentinels = overlay.querySelectorAll(".ff-popup-sentinel");
@@ -135,16 +128,6 @@
           track.mode = "showing";
         }
       }
-    }
-
-    function updateSound() {
-      if (closed) return;
-      var soundOn = !video.muted && video.volume > 0;
-      if (soundOn && document.activeElement === soundButton) {
-        closeButton.focus({ preventScroll: true });
-      }
-      soundButton.hidden = soundOn;
-      dialog.classList.toggle("ff-popup-sound-on", soundOn);
     }
 
     function closePopup() {
@@ -227,19 +210,12 @@
 
     playButton.addEventListener("click", function () {
       fallback.hidden = true;
+      video.muted = false;
+      if (video.volume === 0) video.volume = 1;
       video.focus({ preventScroll: true });
       play();
     });
 
-    soundButton.addEventListener("click", function () {
-      video.muted = false;
-      if (video.volume === 0) video.volume = 1;
-      if (video.ended) video.currentTime = 0;
-      if (video.paused || video.ended) play();
-      updateSound();
-    });
-
-    video.addEventListener("volumechange", updateSound);
     video.addEventListener("playing", function () {
       if (!closed) fallback.hidden = true;
     });
@@ -253,8 +229,9 @@
     posterCheck.src = "assets/video/poster.webp";
 
     // Nothing is attached to the video until the modal has opened.
-    video.muted = true;
-    video.defaultMuted = true;
+    // No autoplay: the visitor presses play, and it plays with sound on.
+    video.muted = false;
+    video.defaultMuted = false;
     video.playsInline = true;
     video.poster = "assets/video/poster.webp";
 
@@ -267,7 +244,7 @@
     // stays off by default (visitors can still turn it on from the player).
     video.appendChild(captions);
 
-    video.preload = reducedMotion ? "metadata" : "auto";
+    video.preload = "metadata";
     video.src = smallScreen
       ? "assets/video/forward-futures-vision-720p.mp4"
       : "assets/video/forward-futures-vision-1080p.mp4";
@@ -284,11 +261,7 @@
       if (resume) play();
     }, 1200);
 
-    if (reducedMotion) {
-      showFallback();
-    } else {
-      play();
-    }
+    showFallback();
   }
 
   window.setTimeout(openPopup, 1000);
